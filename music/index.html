@@ -2,70 +2,165 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NABI Music House · The Beat Encyclopedia</title>
-<meta name="description" content="Browse the NABI Beat Encyclopedia by volume, genre, mood and tempo, and ask about licensing a beat for your next song.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NABI Music House</title>
+<meta name="description" content="Beats, radio, events and a network for independent artists, from School of the Prophets, NABI Music Production.">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="icon" type="image/png" href="../assets/global-house-emblem.png">
-<meta property="og:title" content="NABI Music House · The Beat Encyclopedia">
-<meta property="og:description" content="Original beats, filed by volume like an encyclopedia.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="music.css">
+<meta property="og:title" content="NABI Music House">
+<meta property="og:description" content="Beats, radio, events and a network for independent artists.">
+<meta property="og:image" content="https://thenabiglobal.github.io/nabi-site/assets/music/share.jpg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/music/fonts/sedgwick-ave-display-latin-400-normal.woff2">
+<link rel="stylesheet" href="house.css">
 </head>
 <body>
-<a class="skip" href="#catalog">Skip to the beats</a>
-<header><nav class="top" aria-label="Main navigation"><a href="../index.html">The Nabi Global</a><a href="../school/index.html">The Library</a><a href="../study-guides/index.html">Study Guides</a><a href="../contact/index.html">Contact</a></nav></header>
-<main>
-  <section class="hero">
-    <div class="heroText">
-      <h1>NABI Music House</h1>
-      <p class="lead">The Beat Encyclopedia. Every beat filed under its letter, A to Z.</p>
-      <p><a class="btn solid" href="#catalog">Browse the beats</a> <a class="btn" href="#licensing">How licensing works</a></p>
-    </div>
-    <img src="../assets/music/master.jpg" width="1000" height="1000" alt="The NABI Beat Encyclopedia: a black leather book with gold lettering, drum pads and a turntable set into its cover">
-  </section>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="bar">
+  <a class="mark" href="#home" aria-label="NABI Music House, front door"><img src="../assets/music/prophets.webp" width="900" height="337" alt="School of the Prophets, NABI Music Production"></a>
+  <nav id="rooms-nav" aria-label="Music House rooms"></nav>
+  <a class="out" href="../index.html">The Nabi Global</a>
+</header>
 
-  <p id="notice" class="notice" role="status" hidden></p>
-
-  <section id="catalog" aria-labelledby="catalog-h">
-    <h2 id="catalog-h">Open a volume</h2>
-    <div class="shelf" id="shelf" role="group" aria-label="Volumes"></div>
-
-    <form class="filters" id="filters" role="search" aria-label="Filter beats">
-      <label class="wide">Search <input type="search" name="q" placeholder="Title or beat ID" autocomplete="off"></label>
-      <label>Genre <select name="genre"></select></label>
-      <label>Mood <select name="mood"></select></label>
-      <label>BPM <select name="bpm"></select></label>
-      <label data-for="format">Format <select name="format"></select></label>
-      <label data-for="state">Licensing <select name="state"></select></label>
-      <button type="reset" class="btn">Clear filters</button>
-    </form>
-    <p id="count" class="count" aria-live="polite">Loading the catalog…</p>
-    <div id="results"></div>
-  </section>
-
-  <section id="licensing" aria-labelledby="licensing-h">
-    <h2 id="licensing-h">How licensing works</h2>
-    <div class="cols">
-      <div>
-        <h3>Clearance comes first</h3>
-        <p>A beat goes on sale only after its samples and files have been checked. Until then it is marked <em>clearance pending</em>, and you can send an inquiry. You and NABI Music House agree in writing who will clear any samples and who will pay for it.</p>
-        <p>No beat is delivered, previewed or released before the needed permissions are on file.</p>
-        <h3>Clean lyrics only</h3>
-        <p>NABI beats are not licensed for songs with explicit lyrics.</p>
-      </div>
-      <div class="scroller" tabindex="0" role="region" aria-label="License prices">
-        <table class="tiers"><caption>Prices once a beat is cleared</caption><thead><tr><th scope="col">License</th><th scope="col">Price</th><th scope="col">What it covers</th></tr></thead><tbody id="tiers"></tbody></table>
+<main id="main" tabindex="-1">
+  <section class="room" id="room-home" data-title="NABI Music House">
+    <div class="stage">
+      <img class="art" src="../assets/music/producer.webp" width="1672" height="941" fetchpriority="high" alt="Illustration of a producer in a black hoodie working the pads of a drum machine, surrounded by gold paint and a turntable">
+      <div class="shade"></div>
+      <div class="front">
+        <img class="crest" src="../assets/music/prophets.webp" width="900" height="337" alt="School of the Prophets, NABI Music Production">
+        <h1 tabindex="-1">NABI <span>Music House</span></h1>
+        <p class="lead">Beats, radio, events and people, all under one roof.</p>
+        <p class="cta"><a class="btn solid" id="cta-radio" href="#radio">Listen Live</a><a class="btn" href="#beats">Explore Beats</a><a class="btn" href="#radar">Discover Events</a><a class="btn" href="#network">Join the Network</a></p>
+        <nav class="tree" aria-label="Music House map"><ul id="tree"></ul></nav>
       </div>
     </div>
+    <div class="district">
+      <h2>Walk the district</h2>
+      <ul class="walls" id="walls"></ul>
+    </div>
+  </section>
+
+  <section class="room" id="room-radio" data-title="NABI Radio" hidden>
+    <div class="mural" style="--m:url(../assets/music/murals/radio.webp)"><div><h1 tabindex="-1">NABI Radio</h1><p id="radio-line"></p><p class="cta"><button type="button" class="btn solid" data-play hidden>Listen Live</button><button type="button" class="btn" data-visual>Open full-screen mode</button></p></div></div>
+    <div class="inside split">
+      <div><h2>Program schedule</h2><div id="schedule"></div></div>
+      <div><h2>What we are building</h2><ul class="tags"><li>Independent Christian hip-hop</li><li>Beat premieres</li><li>Artist interviews</li><li>Live event coverage</li><li>Bible studies and teaching</li></ul>
+        <p>Artists can send music now. Businesses and ministries can ask about sponsoring a show or placing an ad.</p>
+        <p class="cta"><a class="btn" href="#submissions/music">Send your music</a><a class="btn" href="#submissions/interview">Ask for an interview</a><a class="btn" href="#submissions/advertise">Advertise</a></p></div>
+    </div>
+  </section>
+
+  <section class="room" id="room-beats" data-title="Beat Store" hidden>
+    <div class="mural" style="--m:url(../assets/music/murals/beats.webp)"><div><h1 tabindex="-1">Beat Store</h1><p>Single beats from School of the Prophets. Pick one and tell us what you want to build on it.</p><p class="cta"><a class="btn" href="#beats" data-scroll="licensing">How licensing works</a></p></div></div>
+    <div class="inside">
+      <p id="notice" class="notice" role="status" hidden></p>
+      <h2 class="sr">Browse beats</h2>
+      <form class="filters" id="filters" role="search" aria-label="Filter beats">
+        <label class="wide">Search <input type="search" name="q" placeholder="Title or beat ID" autocomplete="off"></label>
+        <label>Genre <select name="genre"></select></label>
+        <label>Mood <select name="mood"></select></label>
+        <label>BPM <select name="bpm"></select></label>
+        <label>Format <select name="format"></select></label>
+        <label>Licensing <select name="state"></select></label>
+        <button type="reset" class="btn">Clear</button>
+      </form>
+      <p id="count" class="count" aria-live="polite">Loading the beats…</p>
+      <div id="results"></div>
+      <div id="licensing" class="split">
+        <div>
+          <h2>How licensing works</h2>
+          <p>A beat goes on sale only after its samples and files are checked. Until then it says <em>clearance pending</em>. You can still send an inquiry, and we agree in writing who clears any samples and who pays for it.</p>
+          <p>No beat is delivered, previewed or released before the needed permissions are on file.</p>
+          <p><b>Clean lyrics only.</b> NABI beats are not licensed for songs with explicit lyrics.</p>
+        </div>
+        <div class="scroller" tabindex="0" role="region" aria-label="License prices">
+          <table><caption>Prices once a beat is cleared</caption><thead><tr><th scope="col">License</th><th scope="col">Price</th><th scope="col">What it covers</th></tr></thead><tbody id="tiers"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="room-encyclopedia" data-title="Beat Encyclopedia" hidden>
+    <div class="mural" style="--m:url(../assets/music/murals/encyclopedia.webp)"><div><h1 tabindex="-1">Beat Encyclopedia</h1><p>The catalog, collected by letter. Volumes start dropping in January 2027 and roll out through the year.</p><p class="cta"><a class="btn solid" href="#beats">See the single beats</a></p></div></div>
+    <div class="inside split">
+      <div><h2>How it works</h2><p>Each volume gathers the beats whose titles share a letter. Some beats come out on their own before their volume does.</p><p>No volume is out yet. When one drops, it shows up on this wall.</p></div>
+      <p class="alphabet" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+    </div>
+  </section>
+
+  <section class="room" id="room-radar" data-title="Artist Radar" hidden>
+    <div class="mural" style="--m:url(../assets/music/murals/radar.webp)"><div><h1 tabindex="-1">Artist Radar</h1><p>Find the shows, battles and sessions near you.</p><p class="cta"><a class="btn" href="#submissions/event">Add your event</a></p></div></div>
+    <div class="inside">
+      <h2>Upcoming</h2>
+      <form class="filters" id="radar-filters" aria-label="Filter events" hidden>
+        <label class="wide">Search <input type="search" name="q" placeholder="Event, venue or host" autocomplete="off"></label>
+        <label>State <select name="state"></select></label>
+        <label>County <select name="county"></select></label>
+        <label>City or town <select name="town"></select></label>
+        <label>Near <select name="near"></select></label>
+        <label>Within <select name="miles"><option value="25">25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option><option value="250">250 miles</option></select></label>
+        <label>Type <select name="category"></select></label>
+        <button type="reset" class="btn">Clear</button>
+      </form>
+      <p id="radar-count" class="count" aria-live="polite"></p>
+      <div id="radar-list"></div>
+      <h2>What the Radar looks for</h2>
+      <ul class="tags"><li>Concerts and festivals</li><li>Beat battles</li><li>AUX parties</li><li>Listening parties</li><li>Silent discos</li><li>Open mics and showcases</li><li>Church music events</li><li>Meet-and-greets</li><li>Workshops and conferences</li></ul>
+    </div>
+  </section>
+
+  <section class="room" id="room-network" data-title="Artist Network" hidden>
+    <div class="mural" style="--m:url(../assets/music/murals/network.webp)"><div><h1 tabindex="-1">Artist Network</h1><p>Artists, producers, DJs, churches, promoters and venues, wired together.</p></div></div>
+    <div class="inside split">
+      <div><h2>Who it is for</h2><ul class="tags"><li>Recording artists</li><li>Producers</li><li>DJs</li><li>Radio stations</li><li>Record labels</li><li>Publicists</li><li>Booking agents</li><li>Churches</li><li>Event promoters</li><li>Venues</li><li>Videographers</li><li>Recording studios</li><li>Sponsors</li></ul>
+        <p>We are signing up the first members now. The member directory comes later, and nobody is listed without their say-so.</p></div>
+      <div><h2>Join the network</h2><div data-form="network"></div></div>
+    </div>
+  </section>
+
+  <section class="room" id="room-events" data-title="Live Events" hidden>
+    <div class="mural" style="--m:url(../assets/music/murals/events.webp)"><div><h1 tabindex="-1">Live Events</h1><p>Where the House shows up, online and in person.</p><p class="cta"><a class="btn" href="#radar">Search by area</a></p></div></div>
+    <div class="inside">
+      <h2>Every week</h2>
+      <article class="gig"><div class="when"><b>Thu</b><span>7:00 PM Eastern</span></div><div><h3>School of the Nabi Bible Study</h3><p>Live on Google Meet, 7:00 to 8:30 PM Eastern.</p></div><a class="btn solid" href="https://meet.google.com/dmm-eepj-yqg" target="_blank" rel="noopener">Join the study</a></article>
+      <h2>Coming up</h2><div id="gigs"></div>
+    </div>
+  </section>
+
+  <section class="room" id="room-battles" data-title="National Beat Battles" hidden>
+    <div class="mural" style="--m:url(../assets/music/murals/battles.webp)"><div><h1 tabindex="-1">National Beat Battles</h1><p>City against city, producer against producer, one national champion. This is a proposed championship. No dates or cities are set.</p></div></div>
+    <div class="inside split">
+      <div><h2>The plan</h2><ol class="rounds"><li><b>City battles</b><span>Local producers go head to head.</span></li><li><b>Regional qualifiers</b><span>City winners meet.</span></li><li><b>National bracket</b><span>City versus city, single elimination.</span></li><li><b>The finale</b><span>One stage, broadcast nationwide.</span></li></ol>
+        <p>We also want the crowd to scan a code, judge from their phones and listen through their own headphones.</p></div>
+      <div><h2>Want in when it starts?</h2><div data-form="battles"></div></div>
+    </div>
+  </section>
+
+  <section class="room" id="room-submissions" data-title="Music Submissions" hidden>
+    <div class="mural" style="--m:url(../assets/music/murals/submissions.webp)"><div><h1 tabindex="-1">Music Submissions</h1><p>Send a song, an event or an idea.</p></div></div>
+    <div class="inside narrow"><h2 id="sub-h">What are you sending?</h2><div class="choices" id="choices" role="group" aria-labelledby="sub-h"></div><div data-form="submissions"></div></div>
   </section>
 </main>
-<footer><p>NABI Music House · <a href="../index.html">The Nabi Global</a></p><p><a href="mailto:info@thenabiglobal.com">info@thenabiglobal.com</a> · <a href="tel:+14072052819">407-205-2819</a></p></footer>
 
+<footer><p>NABI Music House. School of the Prophets, NABI Music Production.</p><p><a href="../index.html">The Nabi Global</a> <a href="../school/index.html">The Library</a> <a href="../study-guides/index.html">Study Guides</a> <a href="../contact/index.html">Contact</a> <a href="mailto:info@thenabiglobal.com">info@thenabiglobal.com</a></p></footer>
+
+<aside class="player" id="player" aria-label="NABI Radio player">
+  <button type="button" class="play" data-play aria-label="Play NABI Radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4l13 8-13 8z"/><path class="i-stop" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+  <a class="now" href="#radio"><b>NABI Radio</b><span data-now role="status"></span></a>
+  <label class="vol" hidden><span class="sr">Volume</span><input type="range" id="volume" min="0" max="1" step="0.05" value="0.8"></label>
+  <button type="button" class="btn" data-visual>Full screen</button>
+</aside>
+
+<dialog id="visual" aria-label="NABI Radio full-screen mode">
+  <img class="art" src="../assets/music/producer.webp" width="1672" height="941" alt="">
+  <button type="button" class="btn" id="visual-close">Close</button>
+  <div class="onair"><h2>NABI Radio</h2><p data-now></p><button type="button" class="btn solid" data-play hidden>Listen Live</button></div>
+  <ul class="ads" aria-label="Announcements"><li><a href="#events"><b>Thursday Bible Study</b><span>7:00 PM Eastern, live online</span></a></li><li><a href="#beats"><b>Beat Store</b><span>Find the beat for your next song</span></a></li><li><a href="#submissions/advertise"><b>Your ad here</b><span>Ask about sponsoring NABI Radio</span></a></li></ul>
+</dialog>
 <dialog id="detail" aria-labelledby="d-title"><div id="d-body"></div></dialog>
-<noscript><p class="notice">The catalog needs JavaScript. You can still write to info@thenabiglobal.com about a beat.</p></noscript>
+<noscript><p class="notice">The Music House needs JavaScript. You can write to info@thenabiglobal.com.</p></noscript>
 <script src="config.js"></script>
+<script src="house.js"></script>
 <script src="music.js"></script>
 </body>
 </html>

@@ -11,14 +11,13 @@
   const dialog = $("detail");
   const form = $("filters");
   let catalog = { beats: [], tiers: [] };
-  let volume = "";
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (cents) => `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`;
   // Anything unfamiliar is treated as pending, never as for sale.
   const stateOf = (beat) => (Object.hasOwn(LABELS, beat.state) ? beat.state : "clearance-pending");
   const tiersOf = (beat) => (stateOf(beat) === "available" ? catalog.tiers.filter((t) => (beat.tiers || []).includes(t.id)) : []);
-  const cover = (letter) => `../assets/music/volume-${letter === "#" ? "hash" : letter.toLowerCase()}.jpg`;
+  const cover = (beat) => (beat.art ? `<img src="../assets/music/beats/${esc(beat.id)}.webp" width="720" height="720" loading="lazy" alt="">` : `<span class="tile" aria-hidden="true"><i>${esc(beat.title)}</i></span>`);
   const known = (list, unknown) => (list.length ? list.join(", ") : unknown);
 
   function options(name, any, entries, hideIfSingle) {
@@ -35,10 +34,6 @@
   }
 
   function setup() {
-    const counts = new Map();
-    for (const beat of catalog.beats) counts.set(beat.volume, (counts.get(beat.volume) || 0) + 1);
-    $("shelf").innerHTML = `<button type="button" class="spine all" data-volume="" aria-pressed="true" aria-label="All volumes, ${catalog.beats.length} beats">All<small>${catalog.beats.length}</small></button>`
-      + [...counts].map(([letter, n]) => `<button type="button" class="spine" style="--n:${n}" data-volume="${esc(letter)}" aria-pressed="false" aria-label="Volume ${letter === "#" ? "number sign" : esc(letter)}, ${n} ${n === 1 ? "beat" : "beats"}">${esc(letter)}<small>${n}</small></button>`).join("");
     options("genre", "Any genre", tally("genres"));
     options("mood", "Any mood", tally("moods"));
     options("format", "Any format", tally("formats"), true);
@@ -55,8 +50,7 @@
     const f = form.elements;
     const q = f.q.value.trim().toLowerCase();
     const listFits = (values, wanted) => !wanted || (wanted === UNKNOWN ? !values.length : values.includes(wanted));
-    return (!volume || beat.volume === volume)
-      && (!q || `${beat.title} ${beat.id}`.toLowerCase().includes(q))
+    return (!q || `${beat.title} ${beat.id}`.toLowerCase().includes(q))
       && listFits(beat.genres, f.genre.value) && listFits(beat.moods, f.mood.value) && listFits(beat.formats, f.format.value)
       && (!f.bpm.value || (f.bpm.value === UNKNOWN ? !beat.bpm : Boolean(beat.bpm) && TEMPOS[f.bpm.value][1](beat.bpm)))
       && (!f.state.value || stateOf(beat) === f.state.value);
@@ -64,17 +58,11 @@
 
   function draw() {
     const shown = catalog.beats.filter(matches);
-    for (const spine of $("shelf").children) spine.setAttribute("aria-pressed", String(spine.dataset.volume === volume));
-    $("count").textContent = `${shown.length} ${shown.length === 1 ? "beat" : "beats"}${volume ? ` in Volume ${volume}` : ""}`;
-    const groups = new Map();
-    for (const beat of shown) groups.set(beat.volume, [...(groups.get(beat.volume) || []), beat]);
-    $("results").innerHTML = [...groups].map(([letter, beats]) => `<section class="volume" aria-labelledby="v-${letter === "#" ? "hash" : esc(letter)}">
-      <img src="${cover(letter)}" width="560" height="560" loading="lazy" alt="">
-      <div><h3 id="v-${letter === "#" ? "hash" : esc(letter)}">Volume ${esc(letter)}</h3></div>
-      <ul class="beats">${beats.map((beat) => `<li><button type="button" data-beat="${esc(beat.id)}"><b>${esc(beat.title)}</b>
-        <span class="facts">${esc([known(beat.genres, "Genre unknown"), beat.bpm ? `${beat.bpm} BPM` : "BPM unknown", ...beat.moods].join(" · "))}</span>
-        <span class="tag ${stateOf(beat)}">${tiersOf(beat).length ? `From ${money(Math.min(...tiersOf(beat).map((t) => t.cents)))}` : LABELS[stateOf(beat)]}</span></button></li>`).join("")}</ul></section>`).join("")
-      || `<div class="empty"><p>No beats match those filters.</p><button type="button" class="btn" data-clear>Clear filters</button></div>`;
+    $("count").textContent = `${shown.length} ${shown.length === 1 ? "beat" : "beats"}`;
+    $("results").innerHTML = shown.length ? `<ul class="beats">${shown.map((beat) => `<li><button type="button" data-beat="${esc(beat.id)}">${cover(beat)}<b>${esc(beat.title)}</b>
+        <span class="facts">${esc([known(beat.genres, "Genre unknown"), beat.bpm ? `${beat.bpm} BPM` : "BPM unknown"].join(" · "))}</span>
+        <span class="tag ${stateOf(beat)}">${tiersOf(beat).length ? `From ${money(Math.min(...tiersOf(beat).map((t) => t.cents)))}` : LABELS[stateOf(beat)]}</span></button></li>`).join("")}</ul>`
+      : `<div class="empty"><p>No beats match those filters.</p><button type="button" class="btn" data-clear>Clear filters</button></div>`;
   }
 
   const inquiryForm = (beat) => `<form id="inquiry" novalidate>
@@ -109,9 +97,9 @@
     else if (tiers.length && api) action = `<h3>License this beat</h3>${checkoutForm(beat, tiers)}<h3>Want it exclusively?</h3><p>Exclusive licenses start at $500 and are agreed in writing. <button type="button" class="btn" data-ask>Ask about an exclusive</button></p><div id="ask"></div>`;
     else if (tiers.length) action = `<p class="state">Cleared, but online checkout is not open yet</p>${inquiryForm(beat)}`;
     else action = `<p class="state">Licensing inquiry: clearance pending</p><p>This beat is not on sale yet, and there is no preview until its rights are cleared. Tell us what you have in mind.</p>${inquiryForm(beat)}`;
-    $("d-body").innerHTML = `<img src="${cover(beat.volume)}" width="560" height="560" alt="Cover of the NABI Beat Encyclopedia, Volume ${esc(beat.volume)}"><div>
+    $("d-body").innerHTML = `${cover(beat)}<div>
       <h2 id="d-title" tabindex="-1">${esc(beat.title)}</h2>
-      <dl><dt>Beat ID</dt><dd>${esc(beat.id)}</dd><dt>Volume</dt><dd>${esc(beat.volume)}</dd><dt>Genre</dt><dd>${esc(known(beat.genres, "Unknown"))}</dd><dt>BPM</dt><dd>${beat.bpm || "Unknown"}</dd><dt>Mood</dt><dd>${esc(known(beat.moods, "Unknown"))}</dd><dt>Formats</dt><dd>${esc(known(beat.formats.map((f) => FORMATS[f] || f), "Not verified yet"))}</dd></dl>
+      <dl><dt>Beat ID</dt><dd>${esc(beat.id)}</dd><dt>Genre</dt><dd>${esc(known(beat.genres, "Unknown"))}</dd><dt>BPM</dt><dd>${beat.bpm || "Unknown"}</dd><dt>Mood</dt><dd>${esc(known(beat.moods, "Unknown"))}</dd><dt>Formats</dt><dd>${esc(known(beat.formats.map((f) => FORMATS[f] || f), "Not verified yet"))}</dd></dl>
       <div class="action">${action}</div></div>`;
     dialog.dataset.beat = beat.id;
     if (!dialog.querySelector(".close")) dialog.insertAdjacentHTML("afterbegin", `<button type="button" class="close" aria-label="Close">×</button>`);
@@ -181,10 +169,9 @@
     } catch (error) { message.className = "msg bad full"; message.textContent = error.message || "Payment could not be opened. Nothing was charged. Please try again."; button.disabled = false; }
   }
 
-  $("shelf").addEventListener("click", (event) => { const spine = event.target.closest("[data-volume]"); if (spine) { volume = spine.dataset.volume; draw(); } });
   form.addEventListener("input", draw);
   form.addEventListener("submit", (event) => event.preventDefault());
-  form.addEventListener("reset", () => setTimeout(() => { volume = ""; draw(); }));
+  form.addEventListener("reset", () => setTimeout(draw));
   $("results").addEventListener("click", (event) => {
     if (event.target.closest("[data-clear]")) { form.reset(); form.elements.q.focus(); }
     const row = event.target.closest("[data-beat]");
@@ -201,13 +188,13 @@
   dialog.addEventListener("submit", (event) => { event.preventDefault(); if (event.target.id === "inquiry") sendInquiry(event.target); else if (event.target.id === "checkout") startCheckout(event.target); });
   dialog.addEventListener("close", () => {
     const id = dialog.dataset.beat;
-    if (location.hash.slice(1) === id) history.replaceState(null, "", location.pathname + location.search);
+    if (location.hash.slice(1) === id) history.replaceState(null, "", "#beats");
     document.querySelector(`[data-beat="${CSS.escape(id || "")}"]:not(dialog)`)?.focus({ preventScroll: true });
   });
   addEventListener("hashchange", route);
 
   fetch("catalog.json").then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then((data) => {
     catalog = data; setup(); draw(); route();
-    if (new URLSearchParams(location.search).get("order") === "received") { $("notice").hidden = false; $("notice").textContent = "Thank you. Once your payment is confirmed, your license and files will arrive by email."; }
-  }).catch(() => { $("count").textContent = `The catalog did not load. Please refresh, or write to ${EMAIL}.`; });
+    if (new URLSearchParams(location.search).get("order") === "received") { if (!location.hash) location.hash = "beats"; $("notice").hidden = false; $("notice").textContent = "Thank you. Once your payment is confirmed, your license and files will arrive by email."; }
+  }).catch(() => { $("count").textContent = `The beats did not load. Please refresh, or write to ${EMAIL}.`; });
 })();
