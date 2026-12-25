@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NABI Music House · The Beat Encyclopedia</title>
+<meta name="description" content="Browse the NABI Beat Encyclopedia by volume, genre, mood and tempo, and ask about licensing a beat for your next song.">
+<link rel="icon" type="image/png" href="../assets/global-house-emblem.png">
+<meta property="og:title" content="NABI Music House · The Beat Encyclopedia">
+<meta property="og:description" content="Original beats, filed by volume like an encyclopedia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="music.css">
+</head>
+<body>
+<a class="skip" href="#catalog">Skip to the beats</a>
+<header><nav class="top" aria-label="Main navigation"><a href="../index.html">The Nabi Global</a><a href="../school/index.html">The Library</a><a href="../study-guides/index.html">Study Guides</a><a href="../contact/index.html">Contact</a></nav></header>
+<main>
+  <section class="hero">
+    <div class="heroText">
+      <h1>NABI Music House</h1>
+      <p class="lead">The Beat Encyclopedia. Every beat filed under its letter, A to Z.</p>
+      <p><a class="btn solid" href="#catalog">Browse the beats</a> <a class="btn" href="#licensing">How licensing works</a></p>
+    </div>
+    <img src="../assets/music/master.jpg" width="1000" height="1000" alt="The NABI Beat Encyclopedia: a black leather book with gold lettering, drum pads and a turntable set into its cover">
+  </section>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <section id="catalog" aria-labelledby="catalog-h">
+    <h2 id="catalog-h">Open a volume</h2>
+    <div class="shelf" id="shelf" role="group" aria-label="Volumes"></div>
+
+    <form class="filters" id="filters" role="search" aria-label="Filter beats">
+      <label class="wide">Search <input type="search" name="q" placeholder="Title or beat ID" autocomplete="off"></label>
+      <label>Genre <select name="genre"></select></label>
+      <label>Mood <select name="mood"></select></label>
+      <label>BPM <select name="bpm"></select></label>
+      <label data-for="format">Format <select name="format"></select></label>
+      <label data-for="state">Licensing <select name="state"></select></label>
+      <button type="reset" class="btn">Clear filters</button>
+    </form>
+    <p id="count" class="count" aria-live="polite">Loading the catalog…</p>
+    <div id="results"></div>
+  </section>
+
+  <section id="licensing" aria-labelledby="licensing-h">
+    <h2 id="licensing-h">How licensing works</h2>
+    <div class="cols">
+      <div>
+        <h3>Clearance comes first</h3>
+        <p>A beat goes on sale only after its samples and files have been checked. Until then it is marked <em>clearance pending</em>, and you can send an inquiry. You and NABI Music House agree in writing who will clear any samples and who will pay for it.</p>
+        <p>No beat is delivered, previewed or released before the needed permissions are on file.</p>
+        <h3>Clean lyrics only</h3>
+        <p>NABI beats are not licensed for songs with explicit lyrics.</p>
+      </div>
+      <div class="scroller" tabindex="0" role="region" aria-label="License prices">
+        <table class="tiers"><caption>Prices once a beat is cleared</caption><thead><tr><th scope="col">License</th><th scope="col">Price</th><th scope="col">What it covers</th></tr></thead><tbody id="tiers"></tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><p>NABI Music House · <a href="../index.html">The Nabi Global</a></p><p><a href="mailto:info@thenabiglobal.com">info@thenabiglobal.com</a> · <a href="tel:+14072052819">407-205-2819</a></p></footer>
+
+<dialog id="detail" aria-labelledby="d-title"><div id="d-body"></div></dialog>
+<noscript><p class="notice">The catalog needs JavaScript. You can still write to info@thenabiglobal.com about a beat.</p></noscript>
+<script src="config.js"></script>
+<script src="music.js"></script>
+</body>
+</html>
