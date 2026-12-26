@@ -1,0 +1,1006 @@
+{
+ "agreementVersion": "1.1",
+ "specialTerms": "No explicit lyrics may be recorded over, or released with, this Beat.",
+ "tiers": [
+  {
+   "id": "mp3",
+   "name": "Standard MP3 Lease",
+   "format": "MP3",
+   "cents": 2500,
+   "limits": "100,000 audio streams, 2,500 paid downloads or copies, 50,000 video views"
+  },
+  {
+   "id": "wav",
+   "name": "Premium WAV Lease",
+   "format": "WAV",
+   "cents": 5000,
+   "limits": "500,000 audio streams, 10,000 paid downloads or copies, 250,000 video views"
+  },
+  {
+   "id": "stems",
+   "name": "Professional Stems Lease",
+   "format": "Stems",
+   "cents": 10000,
+   "limits": "2,000,000 audio streams, 50,000 paid downloads or copies, 1,000,000 video views"
+  }
+ ],
+ "beats": [
+  {
+   "id": "NABI-BE-007",
+   "title": "A Long Wait",
+   "volume": "A",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": true
+  },
+  {
+   "id": "NABI-BE-009",
+   "title": "Again",
+   "volume": "A",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": true
+  },
+  {
+   "id": "NABI-BE-012",
+   "title": "Alabaster Box",
+   "volume": "A",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": true
+  },
+  {
+   "id": "NABI-BE-013",
+   "title": "All I Can",
+   "volume": "A",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": true
+  },
+  {
+   "id": "NABI-BE-014",
+   "title": "All I Need",
+   "volume": "A",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": true
+  },
+  {
+   "id": "NABI-BE-017",
+   "title": "Angels Fight Too",
+   "volume": "A",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": true
+  },
+  {
+   "id": "NABI-BE-018",
+   "title": "Anointed Armor of Light",
+   "volume": "A",
+   "bpm": null,
+   "genres": [
+    "Lo-fi"
+   ],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-019",
+   "title": "Anointed Sling and Stone",
+   "volume": "A",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": true
+  },
+  {
+   "id": "NABI-BE-021",
+   "title": "Arrest the Holy Ones",
+   "volume": "A",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": true
+  },
+  {
+   "id": "NABI-BE-022",
+   "title": "As We Are",
+   "volume": "A",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-026",
+   "title": "Baal Falls",
+   "volume": "B",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-030",
+   "title": "Backspace",
+   "volume": "B",
+   "bpm": null,
+   "genres": [
+    "Lo-fi"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-032",
+   "title": "Bag of Jewels",
+   "volume": "B",
+   "bpm": null,
+   "genres": [
+    "Lo-fi"
+   ],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-033",
+   "title": "Banner Over Me Is Love",
+   "volume": "B",
+   "bpm": null,
+   "genres": [
+    "Lo-fi"
+   ],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-034",
+   "title": "Batter Up",
+   "volume": "B",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-035",
+   "title": "Be Lifted Up",
+   "volume": "B",
+   "bpm": null,
+   "genres": [
+    "Lo-fi",
+    "Boom-bap"
+   ],
+   "moods": [
+    "Bouncy",
+    "Uplifting"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-036",
+   "title": "Beautiful Scars",
+   "volume": "B",
+   "bpm": null,
+   "genres": [
+    "Lo-fi",
+    "R&B / Soul"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-027",
+   "title": "Beloved",
+   "volume": "B",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-041",
+   "title": "Big Dreams",
+   "volume": "B",
+   "bpm": null,
+   "genres": [
+    "Lo-fi"
+   ],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-043",
+   "title": "Bills Paid",
+   "volume": "B",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-045",
+   "title": "Black Sundial",
+   "volume": "B",
+   "bpm": null,
+   "genres": [
+    "Boom-bap",
+    "Lo-fi"
+   ],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-046",
+   "title": "Bless Up",
+   "volume": "B",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-050",
+   "title": "Blue Nights Star",
+   "volume": "B",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-025",
+   "title": "Burden Lifted",
+   "volume": "B",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-028",
+   "title": "Chariot Wheels",
+   "volume": "C",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-047",
+   "title": "Cloud by Day",
+   "volume": "C",
+   "bpm": null,
+   "genres": [
+    "Lo-fi",
+    "Boom-bap"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-002",
+   "title": "Double Portion",
+   "volume": "D",
+   "bpm": null,
+   "genres": [
+    "R&B / Soul",
+    "Boom-bap"
+   ],
+   "moods": [
+    "Peaceful"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-055",
+   "title": "Ebenezer Morning",
+   "volume": "E",
+   "bpm": null,
+   "genres": [
+    "Boom-bap",
+    "Lo-fi",
+    "R&B / Soul"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-005",
+   "title": "Evening Oblation",
+   "volume": "E",
+   "bpm": null,
+   "genres": [
+    "R&B / Soul"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-008",
+   "title": "First Principles",
+   "volume": "F",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-056",
+   "title": "For God Has (FGH)",
+   "volume": "F",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-059",
+   "title": "Fourth Man",
+   "volume": "F",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-039",
+   "title": "Fresh Oil",
+   "volume": "F",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-053",
+   "title": "Gideon's Torch",
+   "volume": "G",
+   "bpm": null,
+   "genres": [
+    "Boom-bap",
+    "Lo-fi"
+   ],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-060",
+   "title": "Goshen Nights",
+   "volume": "G",
+   "bpm": null,
+   "genres": [
+    "Boom-bap",
+    "Lo-fi"
+   ],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-062",
+   "title": "Hineni (Rising)",
+   "volume": "H",
+   "bpm": 110,
+   "genres": [
+    "Old school"
+   ],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-016",
+   "title": "Hoar Frost",
+   "volume": "H",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-063",
+   "title": "Jericho March",
+   "volume": "J",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-006",
+   "title": "Jordan Crossing",
+   "volume": "J",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-015",
+   "title": "Living Sacrifice",
+   "volume": "L",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-064",
+   "title": "Living Water Interlude",
+   "volume": "L",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-065",
+   "title": "Living Water Season",
+   "volume": "L",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-066",
+   "title": "Mighty Fishers",
+   "volume": "M",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-067",
+   "title": "Morning Gatekeeper",
+   "volume": "M",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-068",
+   "title": "Morning Mustard Seed",
+   "volume": "M",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-069",
+   "title": "Nabi (March)",
+   "volume": "N",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-011",
+   "title": "Near to the Throne",
+   "volume": "N",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-040",
+   "title": "New Eve",
+   "volume": "N",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-042",
+   "title": "No Respect of Persons",
+   "volume": "N",
+   "bpm": null,
+   "genres": [
+    "R&B / Soul",
+    "Lo-fi"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-070",
+   "title": "Oil and Wine Season",
+   "volume": "O",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-071",
+   "title": "Overcomer",
+   "volume": "O",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-031",
+   "title": "Prodigal",
+   "volume": "P",
+   "bpm": null,
+   "genres": [],
+   "moods": [
+    "Hard"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-020",
+   "title": "Ram in the Thicket",
+   "volume": "R",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-072",
+   "title": "Red Sea",
+   "volume": "R",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-058",
+   "title": "Remember Me",
+   "volume": "R",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-073",
+   "title": "Restored River of Life",
+   "volume": "R",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-052",
+   "title": "Righteous and Holy",
+   "volume": "R",
+   "bpm": null,
+   "genres": [
+    "R&B / Soul",
+    "Lo-fi"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-048",
+   "title": "Roll the Stone",
+   "volume": "R",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-001",
+   "title": "1st Responders",
+   "volume": "S",
+   "bpm": null,
+   "genres": [
+    "Old school",
+    "Boom-bap"
+   ],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-003",
+   "title": "3 Strings",
+   "volume": "S",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-037",
+   "title": "Selah Rest",
+   "volume": "S",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-054",
+   "title": "Smooth Stone",
+   "volume": "S",
+   "bpm": null,
+   "genres": [
+    "Boom-bap",
+    "Lo-fi"
+   ],
+   "moods": [
+    "Hard"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-074",
+   "title": "Soul Stroll",
+   "volume": "S",
+   "bpm": null,
+   "genres": [
+    "Boom-bap",
+    "Lo-fi"
+   ],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-075",
+   "title": "Sovereign Reign on the Field",
+   "volume": "S",
+   "bpm": null,
+   "genres": [
+    "Lo-fi",
+    "R&B / Soul"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-076",
+   "title": "Sovereign Seed and Harvest",
+   "volume": "S",
+   "bpm": 138,
+   "genres": [
+    "Old school",
+    "Lo-fi"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-044",
+   "title": "Sparrow's Watch",
+   "volume": "S",
+   "bpm": null,
+   "genres": [
+    "Lo-fi"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-051",
+   "title": "Submission to the Will",
+   "volume": "S",
+   "bpm": null,
+   "genres": [
+    "Boom-bap",
+    "Lo-fi"
+   ],
+   "moods": [
+    "Chill",
+    "Spiritual"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-049",
+   "title": "Thread of Blue",
+   "volume": "T",
+   "bpm": null,
+   "genres": [
+    "Lo-fi"
+   ],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-077",
+   "title": "Threshing Floor",
+   "volume": "T",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-029",
+   "title": "Turn Again",
+   "volume": "T",
+   "bpm": null,
+   "genres": [],
+   "moods": [
+    "Chill"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-038",
+   "title": "Turn the Other Cheek",
+   "volume": "T",
+   "bpm": null,
+   "genres": [
+    "Gospel / CHH",
+    "Boom-bap",
+    "Lo-fi"
+   ],
+   "moods": [
+    "Chill",
+    "Uplifting",
+    "Peaceful",
+    "Spiritual",
+    "Emotional"
+   ],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  },
+  {
+   "id": "NABI-BE-057",
+   "title": "Wherefore",
+   "volume": "W",
+   "bpm": null,
+   "genres": [],
+   "moods": [],
+   "formats": [],
+   "state": "clearance-pending",
+   "tiers": [],
+   "art": false
+  }
+ ]
+}
