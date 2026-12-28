@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start your church website</title>
+<meta name="claude:search" content="A form for a church ordering a website from Nabi Global Solutions. It asks for contact details, service times, logo, social media links and a call time, then shows the payment button.">
+<meta name="description" content="Tell us about your church and we will build your website.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav><div class="w"><a href="index.html">‹ All services</a></div></nav>
+<div class="w form"><h1>Tell us about your church</h1><p class="lead">This takes about 5 minutes. Then you can pay and we get started. Leave anything you don’t have yet blank, except the starred boxes.</p>
+<form id="f" novalidate>
+<fieldset><legend>What would you like?</legend><div>
+<label class="pick"><input type="radio" name="package" id="p1" value="Website, $99" checked><span><b>Website, $99</b><br>One page with your service times, map, contact, giving link and sermon video</span></label>
+<label class="pick"><input type="radio" name="package" id="p2" value="Phone recording and website, $299"><span><b>Phone recording and website, $299</b><br>The website, plus one visit to set up recording on your phone</span></label>
+<label class="pick"><input type="radio" name="package" id="p3" value="Live streaming and website, $600"><span><b>Live streaming and website, $600</b><br>The website, plus streaming equipment and installation</span></label>
+<label class="pick"><input type="checkbox" name="second_language" id="lg" value="Yes"><span>Add a second language for $49</span></label>
+<label id="lgw" hidden>Which languages?<input id="lgn" name="languages"></label></div></fieldset>
+<fieldset><legend>How to reach you</legend><div class="two">
+<label>Church name *<input id="c1" name="church" required autocomplete="organization"></label>
+<label>Your name *<input id="c2" name="contact" required autocomplete="name"></label>
+<label>Phone *<input id="c3" name="phone" type="tel" required autocomplete="tel"></label>
+<label>Email *<input id="c4" name="email" type="email" required autocomplete="email"></label>
+<label>Your role<input id="c5" name="role"></label>
+<label>Best way to reach you<select id="c6" name="reach"><option>Call</option><option>Text</option><option>Email</option></select></label></div></fieldset>
+<fieldset><legend>What goes on your site</legend><div>
+<label>Address *<input id="s1" name="address" required autocomplete="street-address"></label>
+<label>Service days and times *<textarea id="s2" name="service_times" required></textarea></label>
+<label>About your church<small>A few sentences for visitors. Rough notes are fine, we will tidy them up.</small><textarea id="s3" name="about"></textarea></label>
+<div class="two"><label>Giving link<input id="s4" name="giving" inputmode="url"></label><label>Sermon video link<input id="s5" name="video" inputmode="url"></label>
+<label>Web address, if you own one<input id="s6" name="domain"><small>No web address? We help you get one in your church’s name, about $10 to $20 a year.</small></label><label>Link to your photos<input id="s7" name="photos" inputmode="url"><small>A Google Drive or Facebook album works. You can also email them.</small></label></div>
+<label>Colors or style you like<small>You can paste a link to a website you like.</small><input id="s8" name="style"></label></div></fieldset>
+<fieldset><legend>Your logo</legend><div>
+<label class="pick"><input type="radio" name="logo" id="l1" value="Has a logo" checked><span>We have a logo</span></label>
+<label class="pick"><input type="radio" name="logo" id="l2" value="Create a logo"><span><b>Create one for us</b><br>We make 3 designs and you pick one. There is a small added fee, and we agree on the price with you before we start.</span></label>
+<label class="pick"><input type="radio" name="logo" id="l3" value="No logo needed"><span>Use our church name instead</span></label>
+<div id="lh"><label>Link to your logo<input id="l4" name="logo_link" inputmode="url"><small id="lm">No link? Email the logo to info@thenabiglobal.com with your church name.</small></label><label id="lf" hidden>Or upload it<input type="file" id="l5" accept="image/png,image/jpeg,image/webp,application/pdf"><small>PNG, JPG or PDF, up to 5 MB</small></label></div>
+<label id="ln" hidden>What should the logo say or show?<textarea id="l6" name="logo_ideas"></textarea></label></div></fieldset>
+<fieldset><legend>Social media</legend><div><p class="hint">Check the ones you want on your site and paste each link. Never send us a password.</p>
+<label class="pick"><input type="checkbox" class="so" id="so0" value="Facebook"><span>Facebook</span></label><label id="sw0" hidden>Facebook link<input id="sl0" inputmode="url" placeholder="Leave blank if you don’t have one yet"></label><label class="pick"><input type="checkbox" class="so" id="so1" value="Instagram"><span>Instagram</span></label><label id="sw1" hidden>Instagram link<input id="sl1" inputmode="url" placeholder="Leave blank if you don’t have one yet"></label><label class="pick"><input type="checkbox" class="so" id="so2" value="YouTube"><span>YouTube</span></label><label id="sw2" hidden>YouTube link<input id="sl2" inputmode="url" placeholder="Leave blank if you don’t have one yet"></label><label class="pick"><input type="checkbox" class="so" id="so3" value="TikTok"><span>TikTok</span></label><label id="sw3" hidden>TikTok link<input id="sl3" inputmode="url" placeholder="Leave blank if you don’t have one yet"></label><label class="pick"><input type="checkbox" class="so" id="so4" value="X"><span>X</span></label><label id="sw4" hidden>X link<input id="sl4" inputmode="url" placeholder="Leave blank if you don’t have one yet"></label><label class="pick"><input type="checkbox" class="so" id="so5" value="WhatsApp"><span>WhatsApp</span></label><label id="sw5" hidden>WhatsApp link<input id="sl5" inputmode="url" placeholder="Leave blank if you don’t have one yet"></label>
+<label class="pick"><input type="checkbox" id="su" name="social_setup" value="Yes"><span><b>I need social media accounts set up</b><br>We will go over it with you on a call.</span></label></div></fieldset>
+<fieldset><legend>Set up a call</legend><div><label class="pick"><input type="checkbox" id="cw" name="wants_call" value="Yes"><span>I’d like a call to go over this</span></label>
+<div class="two" id="ct" hidden><label>Best day *<input type="date" id="cd" name="call_day"></label><label>Best time (Eastern) *<select id="ch" name="call_time"><option value="">Choose a time</option><option>Morning, 9 to 12</option><option>Afternoon, 12 to 5</option><option>Evening, 5 to 8</option></select></label></div>
+<p class="hint" id="cn" hidden>We will confirm the exact time with you.</p>
+<label>Anything else?<textarea id="nt" name="notes"></textarea></label></div></fieldset>
+<input id="hp" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p id="err" role="alert"></p><button class="b main" id="go" type="submit">Continue</button></form>
+<div class="done" id="done" hidden tabindex="-1"><h2 id="dt"></h2><p id="dm"></p><div class="acts" id="da"></div><h2 id="ph">Pay</h2><p id="pm"></p><div class="acts" id="pa"></div><p class="note"><button class="b" id="bk" type="button">Change my answers</button></p></div></div>
+<script>{
+// Paste the web app address from the Google setup here. While it is empty, the form sends by email.
+const ENDPOINT='';
+const PAY={'Website, $99': [['Pay $99', 'https://buy.stripe.com/14AcN69Ooa1B5kY5Ld57W0x']], 'Phone recording and website, $299': [['Pay $299', 'https://buy.stripe.com/cNicN61hSgpZ00Ec9B57W0y']], 'Live streaming and website, $600': [['Pay $300 for equipment', 'https://buy.stripe.com/5kQ00k8Kk4HhcNqa1t57W0A']]},LANG="https://buy.stripe.com/14A00kaSs8Xx00Eb5x57W0H";
+const $=i=>document.getElementById(i),f=$('f'),KEY='ngs-website-form',so=[...document.querySelectorAll('.so')];
+const h=location.hash.slice(1);
+const sync=()=>{$('lgw').hidden=!$('lg').checked;$('lh').hidden=!$('l1').checked;$('ln').hidden=!$('l2').checked;so.forEach((c,i)=>$('sw'+i).hidden=!c.checked);if($('su').checked)$('cw').checked=true;$('ct').hidden=$('cn').hidden=!$('cw').checked};
+const all=[...f.querySelectorAll('input,textarea,select')].filter(e=>e.type!=='file'&&e.id!=='hp');
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(all.map(e=>/checkbox|radio/.test(e.type)?e.checked:e.value)))}catch(e){}};
+try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&s.length===all.length)all.forEach((e,i)=>{if(/checkbox|radio/.test(e.type))e.checked=s[i];else e.value=s[i]})}catch(e){}
+if(h==='recording')$('p2').checked=true;if(h==='streaming')$('p3').checked=true;if(h==='website')$('p1').checked=true;
+const n=new Date();$('cd').min=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
+if(ENDPOINT){$('lf').hidden=false;$('lm').hidden=true}
+f.addEventListener('input',()=>{sync();save()});sync();
+const NAMES={package:'Package',second_language:'Second language, $49',languages:'Languages',church:'Church',contact:'Contact',phone:'Phone',email:'Email',role:'Role',reach:'Best way to reach',address:'Address',service_times:'Service times',about:'About',giving:'Giving link',video:'Sermon video',domain:'Web address',photos:'Photos',style:'Style',logo:'Logo',logo_link:'Logo link',logo_ideas:'Logo ideas',social:'Social media',social_setup:'Needs social media set up',wants_call:'Wants a call',call_day:'Call day',call_time:'Call time (Eastern)',notes:'Notes'};
+const collect=()=>{const d={};for(const [k,v] of new FormData(f))if(NAMES[k]&&String(v).trim())d[k]=String(v).trim();
+if(!$('lg').checked)delete d.languages;if(!$('l1').checked)delete d.logo_link;if(!$('l2').checked)delete d.logo_ideas;if(!$('cw').checked){delete d.call_day;delete d.call_time}
+const s=so.map((c,i)=>c.checked?c.value+': '+($('sl'+i).value.trim()||'no link yet'):'').filter(Boolean);if(s.length)d.social=s.join('\n');return d};
+const text=(d,id)=>'Request '+id+'\n\n'+Object.keys(NAMES).filter(k=>d[k]).map(k=>NAMES[k]+': '+d[k]).join('\n');
+const btn=(t,u,m)=>{const a=document.createElement('a');a.className='b'+(m?' main':'');a.href=u;a.textContent=t;return a};
+const finish=(d,id,sent)=>{const T=text(d,id);$('da').replaceChildren();
+if(sent){$('dt').textContent='We got your form';$('dm').textContent='Your request number is '+id+'. We will contact you soon.'}
+else{$('dt').textContent='Send us your answers';$('dm').textContent='Your answers are typed into an email for you. Open it and press Send. If it doesn’t open, copy your answers and email them to info@thenabiglobal.com.';
+$('da').append(btn('Open the email','mailto:info@thenabiglobal.com?subject='+encodeURIComponent('Church website: '+d.church+' ('+id+')')+'&body='+encodeURIComponent(T),1));
+const c=document.createElement('button');c.type='button';c.className='b';c.textContent='Copy my answers';c.onclick=async()=>{try{await navigator.clipboard.writeText(T);c.textContent='Copied'}catch(e){const t=document.createElement('textarea');t.value=T;t.readOnly=true;c.replaceWith(t);t.select()}};$('da').append(c)}
+const live=d.package.startsWith('Live');$('pm').textContent=live?'We check your soundboard, computer and internet before you pay. Once we say you are ready, pay $300 for the equipment here. The other $300 is due on installation day.':d.package.startsWith('Phone')?'You can pay now, or on the day of our visit.':'The website is paid in full before it goes live.';
+$('pa').replaceChildren(...PAY[d.package].map(([t,u])=>btn(t,u+'?client_reference_id='+id,!live)),...(d.second_language?[btn('Pay $49 for the second language',LANG+'?client_reference_id='+id,0)]:[]));
+f.hidden=true;$('done').hidden=false;$('done').focus();scrollTo(0,0)};
+$('bk').onclick=()=>{$('done').hidden=true;f.hidden=false;scrollTo(0,0)};
+const file=x=>new Promise((r,j)=>{const q=new FileReader();q.onload=()=>r({name:x.name,type:x.type,data:q.result.split(',')[1]});q.onerror=j;q.readAsDataURL(x)});
+f.addEventListener('submit',async ev=>{ev.preventDefault();$('err').textContent='';if($('hp').value)return;
+const need=['c1','c2','c3','c4','s1','s2'].concat($('cw').checked?['cd','ch']:[]),bad=need.map($).find(e=>!e.value.trim()||!e.checkValidity());
+if(bad){$('err').textContent=bad.id==='c4'&&bad.value?'Please check the email address.':bad.id==='cd'&&bad.value?'Please choose a day from today on.':'Please fill in: '+bad.closest('label').firstChild.textContent.replace(' *','')+'.';bad.focus();return}
+const d=collect(),id='NGS-'+Date.now().toString(36).toUpperCase();
+if(!ENDPOINT){finish(d,id,false);return}
+const x=$('l1').checked&&$('l5').files[0];if(x&&x.size>5e6){$('err').textContent='The logo file is over 5 MB. Please use a smaller one.';return}
+$('go').disabled=true;$('go').textContent='Sending…';let ok=false;
+try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({id,answers:d,logo:x?await file(x):null})});ok=(await r.json()).ok===true}catch(e){}
+$('go').disabled=false;$('go').textContent='Continue';finish(d,id,ok)})
+}</script></body></html>
