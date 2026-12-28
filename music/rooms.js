@@ -15,6 +15,8 @@
   const place = (x) => (x.place ? [x.place.city, x.place.region].filter(Boolean).join(", ") : "");
   const year = (r) => (r.date || "").slice(0, 4);
   const day = (d) => (d.length > 4 ? new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : d);
+  // Search links, because these services give no public list to match a release to its exact page.
+  const listen = (r) => { const q = encodeURIComponent([r.title, r.artists.length ? names(r) : ""].join(" ").trim()); return [["Spotify", `https://open.spotify.com/search/${q}`], ["SoundCloud", `https://soundcloud.com/search?q=${q}`], ["YouTube", `https://www.youtube.com/results?search_query=${q}`]].map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="Find ${esc(r.title)} on ${n}">${n}</a>`).join(""); };
   const youtube = (text) => `https://www.youtube.com/results?search_query=${encodeURIComponent(text)}`;
   const cite = (ids) => `<details class="src"><summary>${plural(ids.length, "source")}</summary><ul>${ids.map((s) => `<li><a href="${esc(db.sources[s].url)}" target="_blank" rel="noopener">${esc(db.sources[s].name)}</a></li>`).join("")}</ul></details>`;
 
@@ -86,7 +88,7 @@
 
   /* One big box that slides through the newest releases. */
   const slider = (rs) => (rs.length ? `<div class="slider" id="slider" role="group" aria-roledescription="carousel" aria-label="New releases"><div class="track" tabindex="-1">${rs.map((r, i) => `<div class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${rs.length}"${i ? " inert" : ""}><a class="art" href="${apple(r)}" target="_blank" rel="noopener" aria-label="${esc(r.title)} on Apple Music">${cover(r, r.title, 600, i < 2)}</a>
-    <div class="words"><p class="facts">${esc(day(r.date))}</p><h3>${esc(r.title)}</h3><p>${nameLinks(r)}</p><p class="cta">${badge(r, r.title)}<a class="btn" href="#song/${r.id}">About it</a></p></div></div>`).join("")}</div>
+    <div class="words"><p class="facts">${esc(day(r.date))}</p><h3>${esc(r.title)}</h3><p>${nameLinks(r)}</p><p class="cta">${badge(r, r.title)}<a class="btn" href="#song/${r.id}">About it</a></p><p class="also">${listen(r)}</p></div></div>`).join("")}</div>
     <div class="dots">${rs.map((r, i) => `<button type="button" data-slide="${i}" aria-label="Show ${esc(r.title)}"${i ? "" : ' aria-current="true"'}></button>`).join("")}<button type="button" class="pause" data-pause>Pause</button></div></div>` : "");
   function runSlider(rs) {
     const box = $("slider"), track = box.querySelector(".track"), slides = [...track.children], dots = [...box.querySelectorAll("[data-slide]")], pause = box.querySelector("[data-pause]");
@@ -202,7 +204,7 @@
     const like = db.releases.filter((x) => x.id !== r.id && !more.includes(x) && x.styles[0] === r.styles[0] && x.artists.every((id) => !r.artists.includes(id))).slice(0, 6);
     return `<div class="hero"><div class="inside record">${cover(r, r.title, 600, true)}<div><h1 tabindex="-1">${esc(r.title)}</h1><p class="lead">${nameLinks(r)}</p>
       <dl><dt>Type</dt><dd>${esc(r.type[0].toUpperCase() + r.type.slice(1))}</dd>${r.date ? `<dt>Released</dt><dd>${esc(day(r.date))}</dd>` : ""}${o ? `<dt>Label</dt><dd><a href="#label/${o.id}">${esc(o.name)}</a></dd>` : ""}${r.producers ? `<dt>Producer</dt><dd>${r.producers.map((id) => `<a href="#artist/${id}">${esc(A[id].name)}</a>`).join(", ")}</dd>` : ""}<dt>Style</dt><dd>${esc(r.styles.join(", "))}</dd></dl>
-      <p class="cta">${badge(r, r.title)}<a class="btn${r.apple ? "" : " solid"}" href="${esc(youtube(`${r.title} ${names(r)}`))}" target="_blank" rel="noopener">Search YouTube</a>${saveButton(r.id)}</p></div></div></div>
+      <p class="cta">${badge(r, r.title)}${saveButton(r.id)}</p><p class="also"><span>Find it on</span>${listen(r)}</p></div></div></div>
       <div class="inside sections">${section("Songs Sampled", links.map(connection).join(""))}${section("More from them", more.length ? list(more) : "")}${section("Dig further", like.length ? `<ul class="records six">${like.map(record).join("")}</ul>` : "")}
       <section class="note">${cite(r.sources)}<p class="cta"><a class="btn" href="#submissions/connection/${encodeURIComponent(`${r.title}, ${names(r)}`.replace(/\//g, " "))}">Know what this samples?</a></p></section></div>`;
   }

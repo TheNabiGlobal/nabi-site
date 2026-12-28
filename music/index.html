@@ -81,14 +81,6 @@
     </div>
   </section>
 
-  <section class="room" id="room-encyclopedia" data-title="Beat Encyclopedia" hidden>
-    <div class="mural" style="--m:url(../assets/music/murals/encyclopedia.webp)"><div><h1 tabindex="-1">Beat Encyclopedia</h1><p>The catalog, collected by letter. Volumes start dropping in January 2027 and roll out through the year.</p><p class="cta"><a class="btn solid" href="#beats">See the single beats</a></p></div></div>
-    <div class="inside split">
-      <div><h2>How it works</h2><p>Each volume gathers the beats whose titles share a letter. Some beats come out on their own before their volume does.</p><p>No volume is out yet. When one drops, it shows up on this wall.</p></div>
-      <p class="alphabet" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
-    </div>
-  </section>
-
   <section class="room" id="room-new" data-title="Hot &amp; New" hidden>
     <div class="mural" style="--m:url(../assets/music/murals/new.webp)"><div><h1 tabindex="-1">Hot &amp; New</h1><p>The latest Christian hip-hop albums, EPs and singles.</p></div></div>
     <div class="inside">
@@ -119,9 +111,11 @@
 
   <section class="room" id="room-page" data-title="Music House" hidden><div id="page"><div class="inside"><h1 tabindex="-1">Loading…</h1></div></div></section>
 
-  <section class="room" id="room-radar" data-title="Artist Radar" hidden>
-    <div class="mural" style="--m:url(../assets/music/murals/radar.webp)"><div><h1 tabindex="-1">Artist Radar</h1><p>Find the shows, battles and sessions near you. Starting with Florida.</p><p class="cta"><a class="btn" href="#submissions/event">Add your event</a></p></div></div>
+  <section class="room" id="room-radar" data-title="Artist Event Radar" hidden>
+    <div class="mural" style="--m:url(../assets/music/murals/radar.webp)"><div><h1 tabindex="-1">Artist Event Radar</h1><p>Find the shows, battles and sessions near you. Starting with Florida.</p><p class="cta"><a class="btn" href="#submissions/event">Add your event</a></p></div></div>
     <div class="inside">
+      <h2>Every week</h2>
+      <article class="gig"><div class="when"><b>Thu</b><span>7:00 PM Eastern</span></div><div><h3>School of the Nabi Bible Study</h3><p>Live on Google Meet, 7:00 to 8:30 PM Eastern.</p></div><a class="btn solid" href="https://meet.google.com/dmm-eepj-yqg" target="_blank" rel="noopener">Join the study</a></article>
       <h2>Upcoming</h2>
       <form class="filters" id="radar-filters" aria-label="Filter events" hidden>
         <label class="wide">Search <input type="search" name="q" placeholder="Event, venue or host" autocomplete="off"></label>
@@ -151,24 +145,6 @@
     </div>
   </section>
 
-  <section class="room" id="room-events" data-title="Live Events" hidden>
-    <div class="mural" style="--m:url(../assets/music/murals/events.webp)"><div><h1 tabindex="-1">Live Events</h1><p>Where the House shows up, online and in person.</p><p class="cta"><a class="btn" href="#radar">Search by area</a></p></div></div>
-    <div class="inside">
-      <h2>Every week</h2>
-      <article class="gig"><div class="when"><b>Thu</b><span>7:00 PM Eastern</span></div><div><h3>School of the Nabi Bible Study</h3><p>Live on Google Meet, 7:00 to 8:30 PM Eastern.</p></div><a class="btn solid" href="https://meet.google.com/dmm-eepj-yqg" target="_blank" rel="noopener">Join the study</a></article>
-      <h2>Coming up</h2><div id="gigs"></div>
-    </div>
-  </section>
-
-  <section class="room" id="room-battles" data-title="National Beat Battles" hidden>
-    <div class="mural" style="--m:url(../assets/music/murals/battles.webp)"><div><h1 tabindex="-1">National Beat Battles</h1><p>City against city, producer against producer, one national champion. This is a proposed championship. No dates or cities are set.</p></div></div>
-    <div class="inside split">
-      <div><h2>The plan</h2><ol class="rounds"><li><b>City battles</b><span>Local producers go head to head.</span></li><li><b>Regional qualifiers</b><span>City winners meet.</span></li><li><b>National bracket</b><span>City versus city, single elimination.</span></li><li><b>The finale</b><span>One stage, broadcast nationwide.</span></li></ol>
-        <p>We also want the crowd to scan a code, judge from their phones and listen through their own headphones.</p></div>
-      <div><h2>Want in when it starts?</h2><div data-form="battles"></div></div>
-    </div>
-  </section>
-
   <section class="room" id="room-submissions" data-title="Music Submissions" hidden>
     <div class="mural" style="--m:url(../assets/music/murals/submissions.webp)"><div><h1 tabindex="-1">Music Submissions</h1><p>Send a song, an event or an idea.</p></div></div>
     <div class="inside narrow"><h2 id="sub-h">What are you sending?</h2><div class="choices" id="choices" role="group" aria-labelledby="sub-h"></div><div data-form="submissions"></div></div>
@@ -188,11 +164,13 @@
   <img class="art" src="../assets/music/producer.webp" width="1672" height="941" alt="">
   <button type="button" class="btn" id="visual-close">Close</button>
   <div class="onair"><h2>NABI Radio</h2><p data-now></p><button type="button" class="btn solid" data-play hidden>Listen Live</button></div>
-  <ul class="ads" aria-label="Announcements"><li><a href="#events"><b>Thursday Bible Study</b><span>7:00 PM Eastern, live online</span></a></li><li><a href="#beats"><b>Beat Store</b><span>Find the beat for your next song</span></a></li><li><a href="#submissions/advertise"><b>Your ad here</b><span>Ask about sponsoring NABI Radio</span></a></li></ul>
+  <ul class="ads" aria-label="Announcements"><li><a href="#radar"><b>Thursday Bible Study</b><span>7:00 PM Eastern, live online</span></a></li><li><a href="#beats"><b>Beat Store</b><span>Find the beat for your next song</span></a></li><li><a href="#submissions/advertise"><b>Your ad here</b><span>Ask about sponsoring NABI Radio</span></a></li></ul>
 </dialog>
 <dialog id="detail" aria-labelledby="d-title"><div id="d-body"></div></dialog>
 <noscript><p class="notice">The Music House needs JavaScript. You can write to info@thenabiglobal.com.</p></noscript>
 <script src="config.js"></script>
+<script src="radio-schedule.js"></script>
+<script src="radio-clock.js"></script>
 <script src="house.js"></script>
 <script src="rooms.js"></script>
 <script src="music.js"></script>
